@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-950 text-ink-100 font-body antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(212, 160, 23, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(107, 143, 102, 0.03) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .step-card {
+    @apply bg-ink-900 border border-ink-800 rounded-2xl p-6;
+  }
+
+  .btn-primary {
+    @apply bg-gold-500 hover:bg-gold-400 text-ink-950 font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-ink-800 hover:bg-ink-700 text-ink-100 font-medium
+           px-5 py-2.5 rounded-xl border border-ink-700
+           transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full bg-ink-800 border border-ink-700 rounded-xl
+           px-4 py-3 text-ink-100 placeholder-ink-500
+           focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500/30
+           transition-all duration-200 font-body text-sm;
+  }
+
+  .textarea-field {
+    @apply input-field resize-none;
+  }
+
+  .label-text {
+    @apply text-ink-300 text-sm font-medium mb-2 block;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.03) 25%,
+      rgba(255,255,255,0.08) 50%,
+      rgba(255,255,255,0.03) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-ink-700 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-ink-600; }
+
+/* Toast progress bar shrink */
+@keyframes shrink {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+/* Stale pulse on sidebar badge */
+@keyframes stalePulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* Smooth content appear */
+.content-appear {
+  animation: fadeIn 0.3s ease-out, slideUp 0.3s ease-out;
+}
